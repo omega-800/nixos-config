@@ -1,6 +1,8 @@
 { pkgs, ... }:
 {
   u.user.nixvim.langSupport = [
+    "agda"
+    "dafny"
     "c"
     "typst"
     "java"

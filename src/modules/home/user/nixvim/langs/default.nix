@@ -1,7 +1,9 @@
 {
   imports = [
+    ./agda.nix
     ./c.nix
     ./css.nix
+    ./dafny.nix
     ./dart.nix
     ./docker.nix
     ./erlang.nix
