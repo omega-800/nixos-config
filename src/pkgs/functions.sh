@@ -30,13 +30,6 @@ spc2usc() {
   rnmrec ' ' '_'
 }
 
-
-otp() {
-  cmd="$(history | tail -1 | cut -c8-)"
-  potp="${cmd/pass /pass otp }"
-  sh -c "${potp/\///otp-}"
-}
-
 svnall() {
   for _tmp in $(fd -td '.svn' .); do 
     dir="${_tmp%%.svn*}" 
@@ -53,6 +46,18 @@ svnall() {
 }
 
 gitall() {
+  for _tmp in $(fd '.git$' .); do 
+    dir="${_tmp%%.git*}"
+    echo -e "\n\033[0;32m$dir\033[0m"
+    if [ -n "$1" ]; then 
+      bash -c "$(command -v f &> /dev/null || echo 'git') -C $dir $1"
+    else 
+      git -c color.status=always -c color.ui=always status -C "$dir" | grep -ve 'Your branch is up to date' -ve 'nothing to commit' -ve '^$'
+    fi
+  done
+}
+
+gitalld() {
   for _tmp in $(fd '.git$' .); do 
     dir="${_tmp%%.git*}"
     echo -e "\n\033[0;32m$dir\033[0m"
