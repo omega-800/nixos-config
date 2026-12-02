@@ -9,6 +9,7 @@
     io.fcitx5.enable = true;
     # net.luakit.enable = true;
     user.nixvim.langSupport = [
+      "agda"
       "c"
       "hs"
       "java"
