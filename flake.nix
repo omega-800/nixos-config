@@ -53,14 +53,14 @@
       url = "github:nix-community/nix-jetbrains-plugins";
     };
 
-    opencode-vim-unstable = {
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-      url = "github:leohenon/opencode-vim";
-    };
-    opencode-vim-stable = {
-      inputs.nixpkgs.follows = "nixpkgs-stable";
-      url = "github:leohenon/opencode-vim";
-    };
+    # opencode-vim-unstable = {
+    #   inputs.nixpkgs.follows = "nixpkgs-unstable";
+    #   url = "github:leohenon/opencode-vim";
+    # };
+    # opencode-vim-stable = {
+    #   inputs.nixpkgs.follows = "nixpkgs-stable";
+    #   url = "github:leohenon/opencode-vim";
+    # };
     wshowkeys = {
       url = "github:DreamMaoMao/wshowkeys";
       inputs.nixpkgs.follows = "nixpkgs-unstable";

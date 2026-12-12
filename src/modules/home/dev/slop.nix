@@ -48,7 +48,8 @@ in
           };
         };
       };
-      tui.keybinds = {
+      # TODO: migrate tui config
+      cli.keybinds = {
         "app_exit" = "ctrl+c,<leader>q";
         "messages_half_page_up" = "ctrl+u";
         "messages_half_page_down" = "ctrl+d";

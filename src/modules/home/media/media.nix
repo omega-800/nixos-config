@@ -64,7 +64,7 @@ in
       (optionals (!usr.minimal) [
         bluez
         bluez-tools
-        adbfs-rootless
+        # adbfs-rootless
         pwvucontrol
       ])
       ++ (optionals usr.extraBloat [

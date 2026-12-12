@@ -3,6 +3,7 @@
   rustPlatform,
   fetchFromGitHub,
   signal-cli,
+  sqlite,
 }:
 let
   pname = "siggy";
@@ -17,9 +18,7 @@ in
 rustPlatform.buildRustPackage {
   inherit pname version src;
 
-  buildInputs = [
-    signal-cli
-  ];
+  buildInputs = [ signal-cli sqlite ];
 
   cargoHash = "sha256-nQVrVQ7EfcFoRwfa939z5Uhk3221Vq9kD+MCCBQINSY=";
 
