@@ -19,8 +19,22 @@ in
   };
 
   config = mkIf cfg.enable {
+
     services.ollama.enable = true;
+    home.packages = with pkgs; [
+      ollama
+    ];
     programs.opencode = {
+      # FIXME:
+
+      package =
+        (import (fetchGit {
+          name = "nixpkgs_opencode";
+          url = "https://github.com/NixOS/nixpkgs/";
+          ref = "refs/heads/nixpkgs-unstable";
+          rev = "7a0f122f5090cf4c2ade2a13a0e229d4e19ba71f";
+          shallow = true;
+        }) { inherit (pkgs.stdenv.hostPlatform) system; }).opencode;
       enable = true;
       # bruh this is pretty useless
       # package = inputs.opencode-vim.packages.${sys.system}.opencode;
@@ -34,29 +48,39 @@ in
           "@tarquinen/opencode-dcp@latest"
           "opencode-snip@latest"
         ];
+        compaction = {
+          auto = true;
+          buffer = "10%";
+        };
         provider = {
           llmhub-ost = {
             options = {
               baseURL = "https://api.llmhub.infs.ai/v1";
             };
-            models = {
-              "Qwen3.8-27B" = { };
-              "DeepSeek-V4-Flash-0731" = { };
-              "GLM-5.3-Flash" = { };
-              "gemma-3-1b-it" = { };
-            };
+            models =
+              let
+                lim = {
+                  limit = {
+                    context = 72922;
+                    input = 72922;
+                    output = 999999999;
+                  };
+                };
+              in
+              {
+                "Qwen3.8-27B" = lim;
+                "DeepSeek-V4-Flash-0731" = lim;
+                "GLM-5.3-Flash" = lim;
+                "gemma-3-1b-it" = lim;
+              };
           };
         };
       };
-      # TODO: migrate tui config
-      cli.keybinds = {
+      tui.keybinds = {
         "app_exit" = "ctrl+c,<leader>q";
         "messages_half_page_up" = "ctrl+u";
         "messages_half_page_down" = "ctrl+d";
       };
     };
-    home.packages = with pkgs; [
-      ollama
-    ];
   };
 }
