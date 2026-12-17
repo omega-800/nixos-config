@@ -188,6 +188,26 @@ in
             khal.enable = true;
             vdirsyncer.enable = true;
           };
+          openost-vikunja = {
+            remote = {
+              type = "caldav";
+              userName = "omega";
+              passwordCommand = [ (pass "school/vikunja") ];
+              url = "https://vikunja.open-ost.ch/dav/principals/omega/";
+            };
+            khal.enable = true;
+            vdirsyncer.enable = true;
+          };
+          openost-nc = {
+            remote = {
+              type = "caldav";
+              userName = "omega";
+              passwordCommand = [ (pass "school/nextcloud") ];
+              url = "https://nc.open-ost.ch/remote.php/dav";
+            };
+            khal.enable = true;
+            vdirsyncer.enable = true;
+          };
         };
       };
     };

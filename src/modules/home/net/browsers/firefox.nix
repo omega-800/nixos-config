@@ -201,6 +201,10 @@ in
               urls = [ { template = "https://arxiv.org/search/?query={searchTerms}"; } ];
               definedAliases = [ "@ax" ];
             };
+            "typst universe" = {
+              urls = [ { template = "https://typst.app/universe/search/?q={searchTerms}"; } ];
+              definedAliases = [ "@tu" ];
+            };
             "bing".metaData.hidden = true;
             "google".metaData.alias = "@gg";
           };

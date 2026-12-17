@@ -14,8 +14,9 @@ in
   programs.nixvim = {
     keymaps =
       [
-        (key "n" "<Tab>" "<CMD>tabnext<CR>" "Go to the next tab")
-        (key "n" "<S-Tab>" "<CMD>tabprevious<CR>" "Go to the previous tab")
+        # TODO: 
+        # (key "n" "<C-Tab>" "<CMD>tabnext<CR>" "Go to the next tab")
+        # (key "n" "<S-Tab>" "<CMD>tabprevious<CR>" "Go to the previous tab")
       ]
       ++ (keyG "<leader>t" "tab" [
         (key "n" "t" "<CMD>tabnew<CR>" "Create new tab")

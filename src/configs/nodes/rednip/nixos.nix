@@ -2,6 +2,7 @@
   inputs,
   config,
   pkgs,
+  lib,
   ...
 }:
 {
@@ -10,11 +11,16 @@
     ./hardware-configuration.nix
   ];
 
+  system.autoUpgrade.enable = lib.mkForce false;
   boot.binfmt.emulatedSystems = [ "aarch64-linux" ];
-  nix.settings.extra-platforms = [
-    "aarch64-linux"
-    "arm-linux"
-  ];
+  nix.settings = {
+    cores = lib.mkForce 4;
+    max-jobs = lib.mkForce 2;
+    extra-platforms = [
+      "aarch64-linux"
+      "arm-linux"
+    ];
+  };
 
   # hardware = {
   #   enableAllFirmware = true;

@@ -28,6 +28,8 @@ in
       };
     })
     {
+      # FIXME:
+      nixpkgs.config.problems.handlers."gtk+".broken = "warn";
       #system-manager.allowAnyDistro = sys.genericLinux;
       environment = {
         etc."issue".text = ''
@@ -137,6 +139,7 @@ in
         # De-duplicate store paths using hardlinks except in containers
         # where the store is host-managed.
         # optimise.automatic = (!sys.isContainer);
+
       };
 
       # default is something like vt220... however we want to get alt least some colors...

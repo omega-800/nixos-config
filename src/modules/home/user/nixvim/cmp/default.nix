@@ -163,20 +163,21 @@
             "<S-Tab>" = "cmp.mapping.close()";
             "<C-e>" = "cmp.mapping.abort()";
             "<CR>" = "cmp.mapping.confirm({ select = true })";
-            "<Tab>" =
-              # lua 
-              ''
-                function(fallback)
-                  local line = vim.api.nvim_get_current_line()
-                  if line:match("^%s*$") then
-                    fallback()
-                  elseif cmp.visible() then
-                    cmp.confirm({ behavior = cmp.ConfirmBehavior.Insert, select = true })
-                  else
-                    fallback()
-                  end
-                end
-              '';
+            # TODO: 
+            # "<Tab>" =
+            #   # lua 
+            #   ''
+            #     function(fallback)
+            #       local line = vim.api.nvim_get_current_line()
+            #       if line:match("^%s*$") then
+            #         fallback()
+            #       elseif cmp.visible() then
+            #         cmp.confirm({ behavior = cmp.ConfirmBehavior.Insert, select = true })
+            #       else
+            #         fallback()
+            #       end
+            #     end
+            #   '';
             /*
               "<Down>" =
                 # lua

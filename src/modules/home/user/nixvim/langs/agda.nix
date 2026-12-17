@@ -18,6 +18,12 @@ in
         autoLoad = true;
       };
     };
+    extraConfigLua = ''
+      vim.g.cornelis_no_agda_input = 1
+    '';
+    extraConfigVim = ''
+      let g:cornelis_no_agda_input = 1
+    '';
     autoCmd =
       map
         (c: {

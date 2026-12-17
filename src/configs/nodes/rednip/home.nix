@@ -1,6 +1,7 @@
 { pkgs, ... }:
 {
   u.user.nixvim.langSupport = [
+    "rust"
     "agda"
     "dafny"
     "c"
