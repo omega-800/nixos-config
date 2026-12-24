@@ -26,6 +26,7 @@
   # opencode broken :(
   u.dev.slop.enable = true;
   u.dev.print3d.enable = true;
+  u.social.mattermost.enable = false;
   services.kanshi.settings = [
     { output.criteria = "LVDS-1"; }
     {
