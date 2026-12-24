@@ -6,7 +6,12 @@
   ...
 }:
 let
-  inherit (lib) mkOption types mkIf optionals;
+  inherit (lib)
+    mkOption
+    types
+    mkIf
+    optionals
+    ;
   inherit (pkgs) nixGL;
   cfg = config.u.media.mpv;
 in
@@ -19,22 +24,22 @@ in
   config = mkIf cfg.enable {
     programs.mpv = {
       enable = true;
-      extraMakeWrapperArgs = optionals (usr.wmType == "wayland") ["--gpu-context" "wayland"];
       # TODO: 
-      # package = nixGL (
-      #   pkgs.mpv-unwrapped.wrapper {
-      #     mpv = pkgs.mpv-unwrapped.override {
-      #       vapoursynthSupport = true;
-      #       ffmpeg = pkgs.ffmpeg-full;
-      #     };
-      #     scripts = with pkgs.mpvScripts; [
-      #       uosc
-      #       sponsorblock
-      #       autoload
-      #     ];
-      #     youtubeSupport = true;
-      #   }
-      # );
+      config = mkIf (usr.wmType == "wayland") { gpu-context = "wayland"; };
+      package = nixGL (
+        pkgs.mpv.override {
+          mpv-unwrapped = pkgs.mpv-unwrapped.override {
+            vapoursynthSupport = true;
+            ffmpeg = pkgs.ffmpeg-full;
+          };
+          scripts = with pkgs.mpvScripts; [
+            uosc
+            sponsorblock
+            autoload
+          ];
+          youtubeSupport = true;
+        }
+      );
     };
   };
 }
