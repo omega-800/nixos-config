@@ -80,42 +80,45 @@ in
             ) config.programs.firefox.profiles.${usr.username}.search.engines
           );
       keyBindings = {
-        normal =
-          {
-            "xd" = "config-cycle colors.webpage.darkmode.enabled true false";
-            "xs" = "config-cycle statusbar.show always never";
-            "xt" = "config-cycle tabs.show always never";
-            "xx" = "config-cycle tabs.show always never;; config-cycle statusbar.show always never";
-            "zp" = "spawn --userscript qute-pass";
-            "zm" = "spawn --userscript dmenu_qutebrowser";
-            "zf" = "spawn --userscript openfeeds";
-            "zr" = "spawn --userscript readability";
-            ",m" = "spawn mpv {url}";
-            ",M" = "hint links spawn mpv {hint-url}";
-            # generate qr code
-            ",qr" = "jseval open('https://api.qrserver.com/v1/create-qr-code/?data=' + encodeURIComponent(location.href));";
-            # shorten url
-            # ",su" = "jseval (() => location = 'https://zzb.bz/bookmark/?url='+encodeURIComponent(window.location.href))()";
-            # built with
-            ",bw" = "jseval window.open('http://builtwith.com/?'+location.host)";
-            # show links on webpage
-            ",sl" = ''jseval (()=>{ var lks = document.querySelectorAll('a[href]'); var out = ""; lks.forEach((lk) => out += lk.href + '\\n'); if(out){ var ta = document.createElement('textarea'); ta.value = out; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); alert('Links copied to clipboard:\\n\\n' + out); } catch (err) { alert('Failed to copy links: ' + err + '\\n\\n' + out); } document.body.removeChild(ta); } else { alert('No links found.'); } })();'';
-            # show fonts on hover
-            ",ft" = "jseval (((d)=>{ var e = d.createElement('script'); e.setAttribute('type', 'text/javascript'); e.setAttribute('charset', 'UTF-8'); e.setAttribute('src', '//www.typesample.com/assets/typesample.js?r=' + Math.random() * 99999999); d.body.appendChild(e) })(document))";
-            # is website down
-            ",id" = "jseval open('https://downforeveryoneorjustme.com/' + location.hostname)";
-            # pagespeed
-            ",ps" = "jseval open('https://developers.google.com/speed/pagespeed/insights/?url='+encodeURI(window.location))";
-          }
-          // (mapAttrs' (
-            n: v:
-            nameValuePair "e${n}" "jseval x=escape(getSelection());if(!x)void(x=prompt('Term: '));if(x)void(open('${
-              replaceString "{}" "'+escape(x)+'" v
-            }'))"
-          ) config.programs.qutebrowser.searchEngines)
-          // (mapAttrs' (
-            n: _: nameValuePair "z${elemAt (stringToCharacters n) 0}" "spawn --userscript ${n}"
-          ) userscripts);
+        normal = {
+          "xd" = "config-cycle colors.webpage.darkmode.enabled true false";
+          "xs" = "config-cycle statusbar.show always never";
+          "xt" = "config-cycle tabs.show always never";
+          "xx" = "config-cycle tabs.show always never;; config-cycle statusbar.show always never";
+          "zp" = "spawn --userscript qute-pass";
+          "zm" = "spawn --userscript dmenu_qutebrowser";
+          "zf" = "spawn --userscript openfeeds";
+          "zr" = "spawn --userscript readability";
+          ",m" = "spawn mpv {url}";
+          ",M" = "hint links spawn mpv {hint-url}";
+          # generate qr code
+          ",qr" =
+            "jseval open('https://api.qrserver.com/v1/create-qr-code/?data=' + encodeURIComponent(location.href));";
+          # shorten url
+          # ",su" = "jseval (() => location = 'https://zzb.bz/bookmark/?url='+encodeURIComponent(window.location.href))()";
+          # built with
+          ",bw" = "jseval window.open('http://builtwith.com/?'+location.host)";
+          # show links on webpage
+          ",sl" =
+            ''jseval (()=>{ var lks = document.querySelectorAll('a[href]'); var out = ""; lks.forEach((lk) => out += lk.href + '\\n'); if(out){ var ta = document.createElement('textarea'); ta.value = out; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); alert('Links copied to clipboard:\\n\\n' + out); } catch (err) { alert('Failed to copy links: ' + err + '\\n\\n' + out); } document.body.removeChild(ta); } else { alert('No links found.'); } })();'';
+          # show fonts on hover
+          ",ft" =
+            "jseval (((d)=>{ var e = d.createElement('script'); e.setAttribute('type', 'text/javascript'); e.setAttribute('charset', 'UTF-8'); e.setAttribute('src', '//www.typesample.com/assets/typesample.js?r=' + Math.random() * 99999999); d.body.appendChild(e) })(document))";
+          # is website down
+          ",id" = "jseval open('https://downforeveryoneorjustme.com/' + location.hostname)";
+          # pagespeed
+          ",ps" =
+            "jseval open('https://developers.google.com/speed/pagespeed/insights/?url='+encodeURI(window.location))";
+        }
+        // (mapAttrs' (
+          n: v:
+          nameValuePair "e${n}" "jseval x=escape(getSelection());if(!x)void(x=prompt('Term: '));if(x)void(open('${
+            replaceString "{}" "'+escape(x)+'" v
+          }'))"
+        ) config.programs.qutebrowser.searchEngines)
+        // (mapAttrs' (
+          n: _: nameValuePair "z${elemAt (stringToCharacters n) 0}" "spawn --userscript ${n}"
+        ) userscripts);
       };
       settings = {
         auto_save.session = true;
@@ -133,7 +136,16 @@ in
           };
           cookies.accept = "no-3rdparty";
           geolocation = false;
-          headers.do_not_track = true;
+          headers = {
+            do_not_track = true;
+            referer = "same-domain";
+            user_agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36";
+            accept_language = "en-US,en;q=0.9";
+            custom = {
+              Sec-GPC = "1";
+            };
+          };
+          hyperlink_auditing = false;
           # javascript.clipboard = "none";
           notifications.enabled = true;
           prefers_reduced_motion = true;
@@ -187,23 +199,24 @@ in
         };
         window.title_format = "{perc}{current_title}";
       };
-      perDomainSettings =
-        {
-          # "outlook.com"
-        }
-        // (listToAttrs (
-          map
-            (name: {
-              inherit name;
-              value.colors.webpage.darkmode.enabled = false;
-            })
-            [
-              "nandgame.com"
-              "academy.ripe.net"
-              "ostch-my.sharepoint.com"
-              "gaia.cs.umass.edu"
-            ]
-        )) // (listToAttrs (map 
+      perDomainSettings = {
+        # "outlook.com"
+      }
+      // (listToAttrs (
+        map
+          (name: {
+            inherit name;
+            value.colors.webpage.darkmode.enabled = false;
+          })
+          [
+            "nandgame.com"
+            "academy.ripe.net"
+            "ostch-my.sharepoint.com"
+            "gaia.cs.umass.edu"
+          ]
+      ))
+      // (listToAttrs (
+        map
           (name: {
             inherit name;
             value.content.register_protocol_handler = false;
@@ -214,7 +227,7 @@ in
             "mail.proton.me"
             "outlook.office.com"
           ]
-        ));
+      ));
       quickmarks = {
         y = "https://www.youtube.com";
         osm = "https://www.openstreetmap.org";
