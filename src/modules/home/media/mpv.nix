@@ -6,7 +6,7 @@
   ...
 }:
 let
-  inherit (lib) mkOption types mkIf;
+  inherit (lib) mkOption types mkIf optionals;
   inherit (pkgs) nixGL;
   cfg = config.u.media.mpv;
 in
@@ -19,6 +19,7 @@ in
   config = mkIf cfg.enable {
     programs.mpv = {
       enable = true;
+      extraMakeWrapperArgs = optionals (usr.wmType == "wayland") ["--gpu-context" "wayland"];
       # TODO: 
       # package = nixGL (
       #   pkgs.mpv-unwrapped.wrapper {

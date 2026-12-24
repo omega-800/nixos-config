@@ -17,6 +17,9 @@ in
       plugins = {
         jdtls = {
           enable = true;
+          # jdtLanguageServerPackage = pkgs.jdt-language-server.override {
+          #   jdk25 = pkgs.jdk21;
+          # };
           settings = {
             cmd = [
               "jdtls"
