@@ -39,13 +39,6 @@ in
         iperf
         nmap
         dirb
-      ])
-      ++ (optionals usr.extraBloat [
-        (nixGL tor-browser)
-        # (nixGL vieb)
       ]);
-    programs.rtorrent = mkIf (!usr.minimal) {
-      enable = true;
-    };
   };
 }

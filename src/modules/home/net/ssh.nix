@@ -64,10 +64,16 @@ in
           // v
         )
         {
-          gh = {
-            hostname = "github.com";
-            identityFile = "~/.ssh/id_ed25519";
+          studentenportal = {
+            hostname = "studentenportal.ch";
+            user = "root";
           };
+          open-ost = {
+            hostname = "open-ost.i-ost.ch";
+            user = "open-ost";
+          };
+          gh.hostname = "github.com";
+          ost-gl.hostname = "gitlab.ost.ch";
           oss-gl = {
             hostname = "gitlab.com";
             identityFile = "~/.ssh/gitlab";

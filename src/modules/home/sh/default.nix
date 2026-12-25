@@ -8,7 +8,6 @@ let
 
   shellInitExtra = ''
     source ${pkgs.functions};
-    source ${pkgs.ssh};
 
     export GPG_AGENT_INFO
     export SSH_AUTH_SOCK
