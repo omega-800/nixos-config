@@ -23,12 +23,14 @@ in
   };
 
   config = mkIf cfg.enable {
+    home.packages = with pkgs; [ gh ];
+    # i Am GoNnA uSe My CoNfIg FiLe As StAtE iNsTeAd Of XDG_STATE_HOME
     programs.gh = {
-      enable = true;
+      enable = false;
       gitCredentialHelper.enable = false;
       package = pkgs.gh;
       hosts = {
-        # TODO: 
+        # TODO:
         "github.com" = {
           user = "omega-800";
         };
@@ -37,7 +39,7 @@ in
         inherit (usr) editor;
         git_protocol = "https";
         prompt = "enabled";
-        # TODO: 
+        # TODO:
         aliases = {
           frk = "repo fork --clone";
         };
