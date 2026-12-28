@@ -5,5 +5,6 @@ in
 {
   options.u.custom = {
     enable = mkEnableOption "custom pkgs";
-  } // omega.dirs.mapFilterDir (n: { enable = mkEnableOption n; }) (_: _: true) ./.;
+  }
+  // omega.dirs.mapFilterDir (n: { enable = mkEnableOption n; }) (_: _: true) ./.;
 }

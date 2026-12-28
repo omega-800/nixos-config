@@ -1,7 +1,7 @@
 { lib, ... }:
-let 
+let
   inherit (lib) mkOption mkOverride types;
-in 
+in
 {
   mkDisableOption =
     description:

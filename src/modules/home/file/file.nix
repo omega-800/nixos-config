@@ -41,14 +41,12 @@ in
       ]);
     xdg.configFile."gdu/gdu.yaml" = {
       enable = true;
-      text =
-        ''
-          delete-in-background: true 
-          delete-in-parallel: true 
-          no-mouse: true
-          sorting:
-            order: "desc"
-        '';
+      text = ''
+        delete-in-background: true 
+        delete-in-parallel: true 
+        sorting:
+          order: "desc"
+      '';
     };
   };
 }

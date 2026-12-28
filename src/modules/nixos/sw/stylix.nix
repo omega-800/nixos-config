@@ -5,14 +5,20 @@
   ...
 }:
 {
-  imports =  [ inputs.stylix.nixosModules.stylix ];
+  imports = [ inputs.stylix.nixosModules.stylix ];
   config =
     if !usr.style then
       { }
     else
       {
         stylix = {
-          inherit (globals.styling) cursor polarity image fonts icons;
+          inherit (globals.styling)
+            cursor
+            polarity
+            image
+            fonts
+            icons
+            ;
           enable = true;
           autoEnable = true;
           base16Scheme = globals.styling.colors;

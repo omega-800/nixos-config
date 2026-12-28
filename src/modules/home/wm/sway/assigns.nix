@@ -56,7 +56,8 @@ let
     ];
     "0" = [ ];
   };
-in {
+in
+{
   school = work;
   pers = {
     "1" = terminals;

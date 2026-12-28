@@ -34,7 +34,8 @@
     options = [ "subvol=@,compress=zstd" ];
   };
 
-  boot.initrd.luks.devices."cryptroot".device = "/dev/disk/by-uuid/eb7e1094-916d-475b-b95d-6b7d2ffe92df";
+  boot.initrd.luks.devices."cryptroot".device =
+    "/dev/disk/by-uuid/eb7e1094-916d-475b-b95d-6b7d2ffe92df";
 
   fileSystems."/home" = {
     device = "/dev/disk/by-uuid/63ab928a-390a-4661-a09c-a539ec812d61";

@@ -24,7 +24,7 @@ in
   config = mkIf cfg.enable {
     programs.mpv = {
       enable = true;
-      # TODO: 
+      # TODO:
       config = mkIf (usr.wmType == "wayland") { gpu-context = "wayland"; };
       package = nixGL (
         pkgs.mpv.override {

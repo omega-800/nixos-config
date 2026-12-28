@@ -22,7 +22,7 @@ in
     };
   };
   config = mkIf cfg.enable {
-    programs.${"river" + (if sys.stable then "" else  "-classic")} = {
+    programs.${"river" + (if sys.stable then "" else "-classic")} = {
       enable = true;
     };
   };

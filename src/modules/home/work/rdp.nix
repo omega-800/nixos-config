@@ -24,7 +24,7 @@ in
     home = {
       packages = with pkgs; [ freerdp ];
       shellAliases = {
-        travel_connect = ''xfreerdp /v:172.16.100.24 /u:gs2 /p:$(pass work/travel) /sec:nla:off +clipboard /d:lan /drive:local,/home/omega/doc/work/travel -grab-keyboard /kbd:layout:0x00000807 /log-level:DEBUG''; # /microphone:sys:<> /sound:sys:<>
+        travel_connect = "xfreerdp /v:172.16.100.24 /u:gs2 /p:$(pass work/travel) /sec:nla:off +clipboard /d:lan /drive:local,/home/omega/doc/work/travel -grab-keyboard /kbd:layout:0x00000807 /log-level:DEBUG"; # /microphone:sys:<> /sound:sys:<>
       };
     };
   };

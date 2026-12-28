@@ -63,28 +63,29 @@ in
     {
       # Bootloader
       boot = {
-        initrd.kernelModules = mkIf (cfg.mode == "uefi") [ "vfat" 
-# TODO: remove
-        "dm-snapshot"
-        # Kernel modules needed for mounting USB VFAT devices in initrd stage
-        "uas"
-        "usbcore"
-        "usb_storage"
-        "vfat"
-        "nls_cp437"
-        "nls_iso8859_1"
-];
-# TODO: remove
-      initrd.availableKernelModules = [
-        "xhci_pci"
-        "nvme"
-        "usb_storage"
-        "sd_mod"
-        # makes decryption faster? idk
-        "aesni_intel"
-        "cryptd"
-      ];
-	loader = {
+        initrd.kernelModules = mkIf (cfg.mode == "uefi") [
+          "vfat"
+          # TODO: remove
+          "dm-snapshot"
+          # Kernel modules needed for mounting USB VFAT devices in initrd stage
+          "uas"
+          "usbcore"
+          "usb_storage"
+          "vfat"
+          "nls_cp437"
+          "nls_iso8859_1"
+        ];
+        # TODO: remove
+        initrd.availableKernelModules = [
+          "xhci_pci"
+          "nvme"
+          "usb_storage"
+          "sd_mod"
+          # makes decryption faster? idk
+          "aesni_intel"
+          "cryptd"
+        ];
+        loader = {
           #TODO: figure out how syslinux works
           # Enables the generation of /boot/extlinux/extlinux.conf
           generic-extlinux-compatible.enable = cfg.mode == "ext";

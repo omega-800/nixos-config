@@ -20,7 +20,9 @@ let
   inherit (builtins) readFile;
   cfg = config.u.wm.sway;
   # TODO: specialisations
-  assigns = mkMerge (attrValues (filterAttrs (n: _: builtins.elem n sys.profile) (import ./assigns.nix)));
+  assigns = mkMerge (
+    attrValues (filterAttrs (n: _: builtins.elem n sys.profile) (import ./assigns.nix))
+  );
   bars = import ./bars.nix {
     inherit
       config
@@ -63,7 +65,15 @@ in
         (readFile ./win-rules)
         + (
           # TODO: specialisations
-          if builtins.any (p: builtins.elem p ["work" "pers"]) sys.profile then
+          if
+            builtins.any (
+              p:
+              builtins.elem p [
+                "work"
+                "pers"
+              ]
+            ) sys.profile
+          then
             ''
               output eDP-1 pos 0 0 res 1920x1080
               output DP-8 pos 1920 0 res 1920x1080

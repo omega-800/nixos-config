@@ -52,7 +52,7 @@ in
           # homebank
         ])
       ));
-    # TODO: 
+    # TODO:
     home.file.".local/share/xournalpp/ui/xournalpp.css".text = ''
       toolbar button
       {

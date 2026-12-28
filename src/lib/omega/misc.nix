@@ -1,4 +1,9 @@
-{ pkgs, lib, usr, ... }:
+{
+  pkgs,
+  lib,
+  usr,
+  ...
+}:
 {
   # hacky hack hack for badly written bash scripts
   bashScriptToNix =

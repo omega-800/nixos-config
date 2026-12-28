@@ -15,8 +15,11 @@ in
       lsp.servers = mkIf plugins.lsp.enable {
         zls = {
           enable = true;
-          cmd = ["zls"];
-          filetypes = ["zig" "zir"];
+          cmd = [ "zls" ];
+          filetypes = [
+            "zig"
+            "zir"
+          ];
         };
       };
       zig = {

@@ -21,7 +21,13 @@ in
   };
 
   config = mkIf cfg.enable {
-    home.packages = with pkgs; [ signal-cli siggy ] ++ (lib.optionals usr.extraBloat [ signal-desktop ]);
+    home.packages =
+      with pkgs;
+      [
+        signal-cli
+        siggy
+      ]
+      ++ (lib.optionals usr.extraBloat [ signal-desktop ]);
     home.sessionVariables.SIGGY_IMAGE_PROTOCOL = "kitty siggy";
     xdg.configFile."siggy/config.toml" = {
       enable = true;

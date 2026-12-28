@@ -14,7 +14,7 @@ let
     types
     mkIf
     mkMerge
-  mkEnableOption
+    mkEnableOption
     ;
   cmd =
     if usr.wmType == "x11" then
@@ -24,7 +24,7 @@ let
       # "lxqt-policykit-agent " +
       (if usr.wm == "hyprland" then "Hyprland" else usr.wm);
 in
-  {
+{
   # breaks bluetooth??
   # i was{ted HOURS if not *DAYS*
   options.m.wm.dm.lemurs.enable = mkEnableOption "tuigreet";

@@ -30,7 +30,7 @@ in
       package = pkgs.dwm.overrideAttrs {
         src = inputs.omega-dwm;
         # src = builtins.fetchGit {
-        #   url = "https://github.com/omega-800/dwm.git"; 
+        #   url = "https://github.com/omega-800/dwm.git";
         #   ref = "main";
         #   rev = "bfa4bcd732cdb4d4eb8448dafc83bb0ce3c7e3f4";
         # };

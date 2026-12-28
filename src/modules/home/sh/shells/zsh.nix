@@ -112,26 +112,25 @@ in
         oh-my-zsh = {
           enable = !usr.minimal;
           #theme = "robbyrussell";
-          plugins =
-            [
-              "git"
-              "docker"
-              "tmux"
-              "vi-mode"
-              "history"
-            ]
-            ++ (optionals usr.extraBloat [
-              # "encode64"
-              # "man"
-              # "nmap"
-              # "ssh-agent"
-              # "sudo"
-              # "systemd"
-              "npm"
-              "node"
-              "git-extras"
-              "git-auto-fetch"
-            ]);
+          plugins = [
+            "git"
+            "docker"
+            "tmux"
+            "vi-mode"
+            "history"
+          ]
+          ++ (optionals usr.extraBloat [
+            # "encode64"
+            # "man"
+            # "nmap"
+            # "ssh-agent"
+            # "sudo"
+            # "systemd"
+            "npm"
+            "node"
+            "git-extras"
+            "git-auto-fetch"
+          ]);
         };
       };
     };

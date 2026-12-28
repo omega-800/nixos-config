@@ -41,7 +41,8 @@ let
     "qnx6"
     "sysv"
     "ufs"
-  ] ++ (if sys.paranoia == 0 then [ ] else [ "ntfs" ]);
+  ]
+  ++ (if sys.paranoia == 0 then [ ] else [ "ntfs" ]);
 in
 {
   # copied into this config
@@ -144,7 +145,7 @@ in
             # overrides.
             "iommu.passthrough=0"
 
-            # Apply relevant CPU exploit mitigations, and disable symmetric 
+            # Apply relevant CPU exploit mitigations, and disable symmetric
             # multithreading. May harm performance. See overrides.
             "mitigations=auto,nosmt"
 
@@ -154,7 +155,7 @@ in
 
             # Gather more entropy on boot. Only works with the linux_hardened
             # patchset, but does nothing if using another kernel. Slows down boot
-            # time by a bit. 
+            # time by a bit.
             "extra_latent_entropy"
 
             # Disables multilib/32 bit applications to reduce attack surface.

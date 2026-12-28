@@ -237,7 +237,7 @@ in
       };
       wm = mkOption {
         type = str
-        # TODO: mapModules filter pred 
+        # TODO: mapModules filter pred
         #   enum (
         #   builtins.filter (n: n != "x11" && n != "misc" && n != "wayland") (
         #     listNixModuleNames (PATHS.M_HOME + /wm)

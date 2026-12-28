@@ -67,7 +67,7 @@ in
     );
 
     systemd.services = mkIf (!(builtins.elem "serv" sys.profile)) (
-      # FIXME: 
+      # FIXME:
       {
         "notify-problems@" = {
           enable = true;

@@ -16,7 +16,7 @@ let
   cfg = config.m.fs.disko.root.impermanence;
 in
 # as you can see, code readability is my forté
-# but i decided to do it the js-developer way and "just use a library" 
+# but i decided to do it the js-developer way and "just use a library"
 # instead of re-writing it in worse
 # createAndLinkDirs = where: items:
 #   lib.mkMerge (map

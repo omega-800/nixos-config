@@ -35,6 +35,7 @@ in
               enabled = true;
               via = "desktop|bell";
             };
+            default_register = "+";
             open_command = [ "xdg-open" ];
             image_preview.protocol = {
               type = if (usr.term == "kitty" || usr.term == "ghostty") then "kitty" else "halfblocks";
