@@ -4,7 +4,7 @@
   pkgs,
   sys,
   usr,
-globals,
+  globals,
   ...
 }:
 let
@@ -30,7 +30,7 @@ in
       services.kmscon = {
         fonts = [
           {
-            package =  usr.fontPkg;
+            package = usr.fontPkg;
             name = usr.font;
           }
         ];

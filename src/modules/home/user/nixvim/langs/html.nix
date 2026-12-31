@@ -12,7 +12,7 @@ in
         html.enable = true;
         # htmx = {
         #   enable = true;
-        #   # FIXME: 
+        #   # FIXME:
         #   autostart = false;
         # };
       };

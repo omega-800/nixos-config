@@ -63,7 +63,7 @@ in
                 		return vim.fn.input('Path of the executable: ', vim.fn.getcwd() .. '/', 'file')
                 end
               '';
-              cwd = ''''${workspaceFolder}'';
+              cwd = "\${workspaceFolder}";
             };
             gdb = mkCfg "gdb";
             lldb = mkCfg "lldb";

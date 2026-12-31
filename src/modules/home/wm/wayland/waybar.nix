@@ -68,7 +68,7 @@ in
       #   separator = "|";
       # };
       # modules = {
-      #   # eth 
+      #   # eth
       #   "ethernet _first_" = {
       #     position = 1;
       #     settings = {
@@ -76,7 +76,7 @@ in
       #       format_up = " [E] %ip (%speed) ";
       #     };
       #   };
-      #   # wifi 
+      #   # wifi
       #   "wireless _first_" = {
       #     position = 2;
       #     settings = {
@@ -92,14 +92,14 @@ in
       #       format = " [V] ";
       #     };
       #   };
-      #   # cpu 
+      #   # cpu
       #   "load" = {
       #     position = 4;
       #     settings = {
       #       format = " [C] %1min ";
       #     };
       #   };
-      #   # mem 
+      #   # mem
       #   "memory" = {
       #     position = 5;
       #     settings = {
@@ -108,14 +108,14 @@ in
       #       threshold_degraded = "1G";
       #     };
       #   };
-      #   # disk_root 
+      #   # disk_root
       #   "disk /" = {
       #     position = 6;
       #     settings = {
       #       format = " [R] %free / %avail ";
       #     };
       #   };
-      #   # disk_home 
+      #   # disk_home
       #   "disk ${usr.homeDir}" = {
       #     position = 7;
       #     settings = {
@@ -130,7 +130,7 @@ in
       #   #   };
       #   # };
       #
-      #   # audio 
+      #   # audio
       #   "volume master" = {
       #     position = 9;
       #     settings = {
@@ -139,14 +139,14 @@ in
       #       device = "pulse:1";
       #     };
       #   };
-      #   # battery 
+      #   # battery
       #   "battery all" = {
       #     position = 10;
       #     settings = {
       #       format = " [B] %status %percentage %remaining ";
       #     };
       #   };
-      #   # time date 
+      #   # time date
       #   "tztime local" = {
       #     position = 11;
       #     settings = {

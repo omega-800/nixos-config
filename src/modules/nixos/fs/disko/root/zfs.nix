@@ -7,7 +7,7 @@ in
 {
   config = mkIf (cfg.enable && cfg.root.type == "zfs") {
     boot.initrd = mkIf cfg.root.impermanence.enable {
-      #TODO:  
+      #TODO:
       # finish
       # https://grahamc.com/blog/erase-your-darlings/
       postDeviceCommands = mkAfter ''
@@ -21,7 +21,7 @@ in
         type = "disk";
         content = {
           type = "gpt";
-          # TODO: zfs encryption  
+          # TODO: zfs encryption
           partitions = defPartitions // {
             root = mkMerge [
               {

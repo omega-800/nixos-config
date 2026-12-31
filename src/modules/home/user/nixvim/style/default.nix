@@ -12,18 +12,17 @@ in
     ./bufferline.nix
   ];
   programs.nixvim = {
-    keymaps =
-      [
-        # TODO: 
-        # (key "n" "<C-Tab>" "<CMD>tabnext<CR>" "Go to the next tab")
-        # (key "n" "<S-Tab>" "<CMD>tabprevious<CR>" "Go to the previous tab")
-      ]
-      ++ (keyG "<leader>t" "tab" [
-        (key "n" "t" "<CMD>tabnew<CR>" "Create new tab")
-        (key "n" "d" "<CMD>tabclose<CR>" "Close tab")
-        (key "n" "n" "<CMD>tabnext<CR>" "Go to the next tab")
-        (key "n" "p" "<CMD>tabprevious<CR>" "Go to the previous tab")
-      ]);
+    keymaps = [
+      # TODO:
+      # (key "n" "<C-Tab>" "<CMD>tabnext<CR>" "Go to the next tab")
+      # (key "n" "<S-Tab>" "<CMD>tabprevious<CR>" "Go to the previous tab")
+    ]
+    ++ (keyG "<leader>t" "tab" [
+      (key "n" "t" "<CMD>tabnew<CR>" "Create new tab")
+      (key "n" "d" "<CMD>tabclose<CR>" "Close tab")
+      (key "n" "n" "<CMD>tabnext<CR>" "Go to the next tab")
+      (key "n" "p" "<CMD>tabprevious<CR>" "Go to the previous tab")
+    ]);
     plugins = {
       todo-comments = {
         enable = true;

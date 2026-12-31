@@ -17,6 +17,9 @@ in
       "adbusers"
       "kvm"
     ];
-    environment.defaultPackages = with pkgs; [ universal-android-debloater android-tools ];
+    environment.defaultPackages = with pkgs; [
+      universal-android-debloater
+      android-tools
+    ];
   };
 }

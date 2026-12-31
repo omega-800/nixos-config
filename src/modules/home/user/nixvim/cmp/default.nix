@@ -163,9 +163,9 @@
             "<S-Tab>" = "cmp.mapping.close()";
             "<C-e>" = "cmp.mapping.abort()";
             "<CR>" = "cmp.mapping.confirm({ select = true })";
-            # TODO: 
+            # TODO:
             # "<Tab>" =
-            #   # lua 
+            #   # lua
             #   ''
             #     function(fallback)
             #       local line = vim.api.nvim_get_current_line()

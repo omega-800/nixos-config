@@ -3,6 +3,9 @@
   pkgs,
   sys,
   lib,
+  globals,
+  inputs,
+  config,
   ...
 }:
 let
@@ -28,22 +31,9 @@ in
     ./custom
   ];
 
-  nix = {
-    package = pkgs.nix;
-    settings = {
-      trusted-users = [
-        "root"
-        "@wheel"
-        usr.username
-      ];
-      experimental-features = mkDefault [
-        "nix-command"
-        "flakes"
-      ];
-    };
-  };
+  inherit (globals) nixpkgs;
+  nix = globals.nix inputs config;
 
-  nixpkgs.config.allowUnfree = mkDefault true;
   targets.genericLinux.enable = sys.genericLinux;
   programs.home-manager.enable = mkDefault true;
   home = {

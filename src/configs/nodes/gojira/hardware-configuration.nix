@@ -38,7 +38,8 @@
     fsType = "ext4";
   };
 
-  boot.initrd.luks.devices."cryptroot".device = "/dev/disk/by-uuid/90d2ce43-c5da-4784-ae3f-825797470465";
+  boot.initrd.luks.devices."cryptroot".device =
+    "/dev/disk/by-uuid/90d2ce43-c5da-4784-ae3f-825797470465";
 
   fileSystems."/boot" = {
     device = "/dev/disk/by-uuid/0A76-5F06";

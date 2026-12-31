@@ -1,5 +1,5 @@
 {
-  notmuch, 
+  notmuch,
   offlineimap,
   python3,
   fetchFromGitHub,
@@ -17,7 +17,15 @@ pp.buildPythonApplication {
   pyproject = true;
   build-system = [ pp.setuptools ];
 
-  propagatedBuildInputs =  [ notmuch offlineimap ] ++ (with pp; [ pyqt6 pyqt6-webengine bleach ]);
+  propagatedBuildInputs = [
+    notmuch
+    offlineimap
+  ]
+  ++ (with pp; [
+    pyqt6
+    pyqt6-webengine
+    bleach
+  ]);
 
   src = fetchGit {
     url = "https://github.com/The-Compiler/dodo";

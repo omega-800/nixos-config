@@ -18,7 +18,6 @@ in
     home = {
       packages = with pkgs; [ luakit ];
     };
-    xdg.configFile."luakit/userconf.lua".text = ''
-    '';
+    xdg.configFile."luakit/userconf.lua".text = "";
   };
 }

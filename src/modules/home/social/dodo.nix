@@ -1,4 +1,3 @@
-
 {
   config,
   pkgs,
@@ -21,7 +20,7 @@ in
   options.u.social.mail.dodo.enable = mkOption {
     type = types.bool;
     default = false;
-    # FIXME: 
+    # FIXME:
     # default = config.u.social.mail.enable && usr.extraBloat;
   };
 
@@ -32,7 +31,7 @@ in
 
     xdg.configFile."dodo/config.py".text = ''
       import dodo
-      '';
+    '';
 
     #   dodo.settings.smtp_accounts = [ ${
     #     concatMapStringsSep ", " (n: "'${n}'") (attrNames config.accounts.email.accounts)

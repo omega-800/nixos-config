@@ -18,7 +18,7 @@ let
 in
 {
   imports = [
-    # FIXME: 
+    # FIXME:
     # inputs.niri.homeModules.niri
     # inputs.niri.homeModules.stylix
     # inputs.noctalia.homeModules.default

@@ -31,7 +31,7 @@ in
                 "gql"
                 "html"
               ];
-            disableTsServerFormatter = true;
+              disableTsServerFormatter = true;
               settings = # lua
                 ''
                   {

@@ -98,16 +98,16 @@ in
       map
         (sh: {
           "${sh}".shellAliases =
-            (flatMapToAttrs 
+            (flatMapToAttrs
               (action: [
                 {
                   "wg-${i.name}-${action}" = "sudo systemctl ${action} wg-quick-${i.name}.service";
                 }
               ])
-                [
-                  "start"
-                  "stop"
-                ]
+              [
+                "start"
+                "stop"
+              ]
             )
             // (
               let

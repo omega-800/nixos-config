@@ -1,4 +1,4 @@
-{lib,usr,...}:{
+{ lib, usr, ... }: {
   imports = [
     ./lemurs.nix
     ./tuigreet.nix
@@ -11,6 +11,6 @@
       default = usr.wm != "none";
     };
   };
-  # FIXME: 
+  # FIXME:
   config.m.wm.dm.tuigreet.enable = lib.mkDefault true;
 }

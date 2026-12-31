@@ -48,7 +48,7 @@ in
   #       dbFile = "${config.sops.secrets."gitlab/db".path}";
   #       jwsFile = "${config.sops.secrets."gitlab/jws".path}";
   #       secretFile = "${config.sops.secrets."gitlab/secret".path}";
-  #       #TODO: 
+  #       #TODO:
   #       otpFile = "";
   #     };
   #     sidekiq = {

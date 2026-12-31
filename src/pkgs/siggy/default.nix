@@ -18,7 +18,10 @@ in
 rustPlatform.buildRustPackage {
   inherit pname version src;
 
-  buildInputs = [ signal-cli sqlite ];
+  buildInputs = [
+    signal-cli
+    sqlite
+  ];
 
   cargoHash = "sha256-nQVrVQ7EfcFoRwfa939z5Uhk3221Vq9kD+MCCBQINSY=";
 

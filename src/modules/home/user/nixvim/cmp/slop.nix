@@ -1,9 +1,14 @@
-{ pkgs, config, lib, ... }:
+{
+  pkgs,
+  config,
+  lib,
+  ...
+}:
 {
   programs.nixvim = lib.mkIf config.u.dev.slop.enable {
     plugins.opencode = {
       enable = true;
-      settings = {};
+      settings = { };
     };
     extraConfigLua = ''
       -- local ocv_cmd = "bash -c 'opencode --port'"

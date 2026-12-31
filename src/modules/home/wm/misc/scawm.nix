@@ -35,7 +35,7 @@ in
     bindings = {
       "XF86PowerOff" = lock;
       "${modifier} x" = lock;
-      "${modifier}+Shift x" =  "${pkgs.systemd}/bin/systemctl suspend";
+      "${modifier}+Shift x" = "${pkgs.systemd}/bin/systemctl suspend";
       "${modifier} Return" = "${usr.term}";
       "${modifier}+Ctrl h" = "${pkgs.sxhkd_helper}";
       # flameshot & disown solves the copy issue
@@ -65,7 +65,7 @@ in
           g = if usr.wmType == "x11" then "gpick" else "hyprpicker";
           h = "homebank";
           i = "drawio";
-          k = show-keys; 
+          k = show-keys;
           l = "libreoffice";
           m = "minecraft-launcher";
           n = "${usr.term} -e ncmpcpp";

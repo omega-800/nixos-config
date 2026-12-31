@@ -25,7 +25,7 @@
         enable = true;
         tablet.enable = true;
       };
-      # TODO: 
+      # TODO:
       power.enable = false;
     };
     dev.psql.enable = false;

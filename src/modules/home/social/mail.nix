@@ -23,8 +23,8 @@ in
   };
 
   config = mkIf cfg.enable {
-      home.packages = [ pkgs.oama ];
-      xdg.configFile."oama/config.yaml" = {
+    home.packages = [ pkgs.oama ];
+    xdg.configFile."oama/config.yaml" = {
       enable = true;
       force = true;
       text = ''

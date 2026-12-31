@@ -6,7 +6,8 @@
 }:
 let
   inherit (lib) mkMerge mkIf mkForce;
-in {
+in
+{
   config = mkMerge [
     (mkIf sys.hardened {
       networking.timeServers = [

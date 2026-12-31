@@ -20,7 +20,7 @@ in
   config = mkIf cfg.enable {
     nixpkgs.config.allowUnfreePredicate = p: builtins.elem (lib.getName p) [ "discord" ];
     programs.discord.enable = true;
-    # FIXME: 
+    # FIXME:
     # programs.nixcord = {
     #   enable = true;
     #   vesktop.enable = true;

@@ -20,11 +20,11 @@
     };
 
     autoCmd =
-      let 
+      let
         latex = "tex,bbl,bib,sty";
         typst = "typ";
         plantuml = "plantuml,puml,pu";
-      in 
+      in
       # TODO: move to langs/
       (map
         (

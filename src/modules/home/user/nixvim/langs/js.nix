@@ -132,10 +132,10 @@ in
             let
               cfg = {
                 host = "localhost";
-                port = ''''${port}'';
+                port = "\${port}";
                 executable = {
                   command = "${pkgs.vscode-js-debug}/bin/js-debug";
-                  args = [ ''''${port}'' ];
+                  args = [ "\${port}" ];
                 };
               };
             in
@@ -159,7 +159,7 @@ in
                 request = "attach";
                 name = "Attach";
                 processId.__raw = "require 'dap.utils'.pick_process";
-                cwd = ''''${workspaceFolder}'';
+                cwd = "\${workspaceFolder}";
               }
             ];
           in

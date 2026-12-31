@@ -6,7 +6,10 @@ in
   programs.nixvim = {
     keymaps = [
       (key "n" "<C-I>" "<C-I>" "")
-      (key ["n" "v"] "<leader>mc" ":s@\\v^(.*)//@\\=submatch(1) . repeat(' ', max([0, 40 - strlen(submatch(1))])) . '//'@" "Align comments")
+      (key [ "n" "v" ] "<leader>mc"
+        ":s@\\v^(.*)//@\\=submatch(1) . repeat(' ', max([0, 40 - strlen(submatch(1))])) . '//'@"
+        "Align comments"
+      )
       (key "n" "<leader>cy" ":let @\" = expand(\"%\")<cr>" "Copy current path")
       (key "n" "[j" "<C-o>zz" "Previous jumplist")
       (key "n" "]j" "<C-n>zz" "Next jumplist")
@@ -17,7 +20,7 @@ in
       (key "n" "<c-s>" "<cmd>silent! update! | redraw<cr>" "Force write")
       (key [ "i" "x" ] "<c-s>" "<esc><cmd>silent! update! | redraw<cr>" "Force write")
       (key "n" "<c-q>" "<cmd>q!<cr>" "Force quit")
-      # TODO: 
+      # TODO:
       # (key "v" "<S-Tab>" "<gv" "Unindent line")
       # (key "v" "<Tab>" ">gv" "Indent line")
       (key "n" "<C-Up>" "<Cmd>resize -1<CR>" "Resize split up")

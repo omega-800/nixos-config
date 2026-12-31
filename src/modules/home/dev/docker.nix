@@ -25,7 +25,7 @@ in
     programs.docker-cli = {
       enable = true;
       configDir = "${globals.envVars.XDG_CONFIG_HOME}/docker";
-      settings = {}; # TODO: 
+      settings = { }; # TODO:
     };
   };
 }

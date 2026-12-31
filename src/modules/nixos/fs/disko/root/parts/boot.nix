@@ -42,6 +42,6 @@ else if (config.m.os.boot.mode == "uefi") then
       };
     };
   }
-# TODO: 
+# TODO:
 else
   { }

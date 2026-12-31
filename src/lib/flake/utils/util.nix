@@ -67,7 +67,8 @@ rec {
       (NODES + /${hostname}/${type}.nix)
       # (inputs.nixpkgs-unstable.lib.filterAttrs
       #   (n: v: !builtins.elem n [ "system" "hostname" ]) attrs)
-    ] ++ (map (p: (PROFILES + /${p}/${type}.nix)) profile);
+    ]
+    ++ (map (p: (PROFILES + /${p}/${type}.nix)) profile);
 
   mkLib =
     cfg:

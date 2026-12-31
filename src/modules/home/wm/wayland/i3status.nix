@@ -18,20 +18,23 @@ in
     programs.i3status = {
       enable = true;
       enableDefault = false;
-      general = 
+      general =
 
-if "stylix" ? config.lib then
-      with config.lib.stylix.colors; {
-        colors = true;
-        color_good = "#${base0B}";
-        color_degraded = "#${base0E}";
-        color_bad = "#${base0F}";
-        interval = 10;
-        separator = "|";
-        output_format = "i3bar";
-      } else {};
+        if "stylix" ? config.lib then
+          with config.lib.stylix.colors;
+          {
+            colors = true;
+            color_good = "#${base0B}";
+            color_degraded = "#${base0E}";
+            color_bad = "#${base0F}";
+            interval = 10;
+            separator = "|";
+            output_format = "i3bar";
+          }
+        else
+          { };
       modules = {
-        # eth 
+        # eth
         "ethernet _first_" = {
           position = 1;
           settings = {
@@ -39,7 +42,7 @@ if "stylix" ? config.lib then
             format_up = " [E] %ip %speed ";
           };
         };
-        # wifi 
+        # wifi
         "wireless _first_" = {
           position = 2;
           settings = {
@@ -56,7 +59,7 @@ if "stylix" ? config.lib then
             format = " [V] X ";
           };
         };
-        # cpu 
+        # cpu
         "cpu_usage" = {
           position = 4;
           settings = {
@@ -65,7 +68,7 @@ if "stylix" ? config.lib then
             max_threshold = 70;
           };
         };
-        # mem 
+        # mem
         "memory" = {
           position = 5;
           settings = {
@@ -74,7 +77,7 @@ if "stylix" ? config.lib then
             threshold_critical = "10%";
           };
         };
-        # disk_root 
+        # disk_root
         "disk /" = {
           position = 6;
           settings = {
@@ -83,7 +86,7 @@ if "stylix" ? config.lib then
             low_threshold = 20;
           };
         };
-        # disk_home 
+        # disk_home
         "disk ${usr.homeDir}" = {
           position = 7;
           settings = {
@@ -100,7 +103,7 @@ if "stylix" ? config.lib then
         #   };
         # };
 
-        # audio 
+        # audio
         "volume master" = {
           position = 9;
           settings = {
@@ -109,7 +112,7 @@ if "stylix" ? config.lib then
             device = "pulse";
           };
         };
-        # battery 
+        # battery
         "battery 0" = {
           position = 10;
           settings = {
@@ -124,7 +127,7 @@ if "stylix" ? config.lib then
             low_threshold = 20;
           };
         };
-        # time 
+        # time
         "tztime local" = {
           position = 11;
           settings = {

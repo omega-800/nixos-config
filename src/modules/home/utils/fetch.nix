@@ -6,7 +6,12 @@
   ...
 }:
 let
-  inherit (lib) mkOption types mkIf optionals;
+  inherit (lib)
+    mkOption
+    types
+    mkIf
+    optionals
+    ;
   cfg = config.u.utils.fetch;
 in
 {

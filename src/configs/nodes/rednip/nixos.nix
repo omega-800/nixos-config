@@ -74,7 +74,7 @@
     # "nvidia-drm.modeset=1"
     # "acpi_osi=Windows"
     # ];
-    kernelPackages = pkgs.linuxKernel.packages.linux_6_18;
+    kernelPackages = pkgs.linuxKernel.packages.linux_6_12;
     initrd.kernelModules = [ "nvidia" ];
     extraModulePackages = [ config.boot.kernelPackages.nvidia_x11 ];
   };

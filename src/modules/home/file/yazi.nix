@@ -34,7 +34,7 @@ in
           mgr.keymap = [
             {
               on = [ "<C-x>" ];
-              run = ''shell -- xournalpp %s1'';
+              run = "shell -- xournalpp %s1";
             }
           ];
         }
@@ -84,21 +84,21 @@ in
         opener = {
           edit = [
             {
-              run = ''nvim %s1'';
+              run = "nvim %s1";
               block = true;
               for = "unix";
             }
           ];
           play = [
             {
-              run = ''mpv %s1'';
+              run = "mpv %s1";
               orphan = true;
               for = "unix";
             }
           ];
           open = [
             {
-              run = ''xdg-open %s1'';
+              run = "xdg-open %s1";
               # orphan = true;
               desc = "Open";
             }
