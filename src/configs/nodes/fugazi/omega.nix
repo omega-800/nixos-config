@@ -8,6 +8,7 @@
       profile = [
         "school"
         "gaymer"
+        "pers"
       ];
       system = "x86_64-linux";
       genericLinux = false;

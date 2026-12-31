@@ -47,12 +47,23 @@ in
         ]
         # TODO: specialisations
         ++ (optionals (builtins.elem "pers" sys.profile) [
-          # cointop
+          tickrs
           valentina
           # homebank
         ])
       ));
-    # TODO: 
+    xdg.configFile = mkIf ((builtins.elem "pers" sys.profile) && usr.extraBloat) {
+      "tickrs/config.yml".text = ''
+        symbols:
+          - BTC-USD
+          - XMR-USD
+          - ETH-USD
+          - UBS
+        time_frame: 1W
+        update_interval: 10
+      '';
+    };
+    # TODO:
     home.file.".local/share/xournalpp/ui/xournalpp.css".text = ''
       toolbar button
       {

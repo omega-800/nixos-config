@@ -27,7 +27,7 @@ in
         p7zip
       ])
       ++ (optionals usr.extraBloat [
-        thunar
+        # thunar
         # udiskie
         # udisks
         # sshfs
