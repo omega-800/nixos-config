@@ -47,7 +47,7 @@ in
         ])
         ++ [
           "nm-applet &"
-          "${usr.term} -e tmux a"
+          "${usr.term} -e ${pkgs.tmux_sesh}"
           # "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=wlroots"
           "wl-clip-persist --clipboard regular --reconnect-tries 0 &"
           "wl-paste --type text --watch cliphist store &"

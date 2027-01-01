@@ -157,24 +157,14 @@
     };
 
   nix = inputs: config: {
+    # FIXME:
     # package = pkgs.lixPackageSets.stable.lix;
     package = pkgs.nix;
+
     # TODO: registry = (mapAttrs (_: flake: { inherit flake; }) flakeInputs) // {
     # https://github.com/NixOS/nixpkgs/pull/388090
     #   nixpkgs = lib.mkForce { flake = inputs.nixpkgs; };
     # };
-    registry.nixpkgs = {
-      flake = inputs.nixpkgs;
-      to = {
-        inherit (pkgs) path;
-        type = "path";
-        narHash = builtins.readFile (
-          pkgs.runCommandLocal "get-nixpkgs-hash" {
-            nativeBuildInputs = [ pkgs.nix ];
-          } "nix-hash --type sha256 --sri ${pkgs.path} > $out"
-        );
-      };
-    };
 
     gc = {
       automatic = true;
@@ -183,7 +173,7 @@
     };
     settings = {
       auto-optimise-store = true;
-      min-free = 40 * 1024 * 1024 * 1024; # "40G";
+      # min-free = 40 * 1024 * 1024 * 1024; # "40G";
 
       nix-path = [
         "nixpkgs=${inputs.nixpkgs}"
@@ -243,9 +233,7 @@
         "@wheel"
         usr.username
       ];
-
     };
-
     # De-duplicate store paths using hardlinks except in containers
     # where the store is host-managed.
     # optimise.automatic = (!sys.isContainer);
@@ -257,6 +245,7 @@
       # FIXME:
       problems.handlers."gtk+".broken = "warn";
     };
+    # FIXME:
     # overlays = [
     #   (_: prev: {
     #     inherit (prev.lixPackageSets.stable)
