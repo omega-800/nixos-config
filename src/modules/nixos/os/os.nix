@@ -46,6 +46,9 @@ in
           extraOptions = ''
             !include ${config.sops.secrets.nixaccesstokens.path}
           '';
+          daemonCPUSchedPolicy = lib.mkDefault "batch";
+          daemonIOSchedClass = lib.mkDefault "idle";
+          daemonIOSchedPriority = lib.mkDefault 7;
         }
       ];
 
