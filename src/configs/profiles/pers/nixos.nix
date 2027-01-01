@@ -6,7 +6,7 @@
   ];
   m = {
     net.vpn = {
-      forti.enable = true;
+      forti.enable = false;
       wg.enable = true;
       mullvad.enable = false;
     };

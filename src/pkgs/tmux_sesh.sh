@@ -41,7 +41,7 @@ create_ws() {
 create_school() {
   local s m doc ws sum r
   s=HS
-  [ $(( $(date +%m) < 7 )) ] && s=FS
+  [ "$(date +%m)" -lt 8 ] && s=FS
   m="$(date +%y)_$s"
   doc="$HOME/doc/school/modules/$m"
   ws="$HOME/ws/school/modules/$m"
@@ -52,7 +52,7 @@ create_school() {
   else 
     tm new -s school        -c "$ws"  \;                                                                \
       new-window            -c "$r"   \; swap-window -t -1 \; select-window -t -1 \;                    \
-      split-window -h -p 70 -c "$r"   \; send-keys 'nvim notes/todos.md' C-m      \; resize-pane -Z     \
+      split-window -h -p 70 -c "$r"   \; send-keys 'nvim notes/todos.md' C-m      \; resize-pane -Z  \; \
       new-window            -c "$doc" \; swap-window -t -1 \; select-window -t -1 \; send-keys y C-m \; \
       split-window -h       -c "$doc" \;                                                                \
       split-window -v       -c "$ws"  \; select-pane -t 1  \;                                           \

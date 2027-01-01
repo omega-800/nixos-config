@@ -122,7 +122,7 @@ in
       };
       extraConfig = ''
         config.set("content.headers.custom", {
-          "Sec-GPC" = "1",
+          "Sec-GPC": "1",
         })
       '';
       settings = {

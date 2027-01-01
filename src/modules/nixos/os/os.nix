@@ -46,6 +46,21 @@ in
           extraOptions = ''
             !include ${config.sops.secrets.nixaccesstokens.path}
           '';
+          daemonCPUSchedPolicy = lib.mkDefault "batch";
+          daemonIOSchedClass = lib.mkDefault "idle";
+          daemonIOSchedPriority = lib.mkDefault 7;
+          registry.nixpkgs = {
+            flake = inputs.nixpkgs;
+            to = {
+              inherit (pkgs) path;
+              type = "path";
+              narHash = builtins.readFile (
+                pkgs.runCommandLocal "get-nixpkgs-hash" {
+                  nativeBuildInputs = [ pkgs.nix ];
+                } "nix-hash --type sha256 --sri ${pkgs.path} > $out"
+              );
+            };
+          };
         }
       ];
 
