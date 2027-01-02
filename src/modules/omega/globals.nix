@@ -180,8 +180,8 @@
         # "repl=${toString ./.}/repl.nix"
         # "/nix/var/nix/profiles/per-user/root/channels"
       ];
-      keep-outputs = lib.elem "developer" sys.flavors; # Nice for developers
-      keep-derivations = lib.elem "developer" sys.flavors; # Idem
+      keep-outputs = lib.elem "developer" sys.flavors;
+      keep-derivations = lib.elem "developer" sys.flavors;
       substitute = "true";
       access-tokens = [ ];
       extra-substituters = [
@@ -194,8 +194,9 @@
         "https://cache.lix.systems"
         "https://microvm.cachix.org"
         "https://afnix-hydra.s3-bulk-web.afnix.fr/"
+        "https://cache.numtide.com"
       ];
-      trusted-public-keys = [
+      extra-trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
         "crane.cachix.org-1:8Scfpmn9w+hGdXH/Q9tTLiYAE/2dnJYRJP7kl80GuRk="
         "isabelroses.cachix.org-1:mXdV/CMcPDaiTmkQ7/4+MzChpOe6Cb97njKmBQQmLPM="
@@ -205,6 +206,7 @@
         "cache.lix.systems:aBnZUw8zA7H35Cz2RyKFVs3H4PlGTLawyY5KRbvJR8o="
         "microvm.cachix.org-1:oXnBc6hRE3eX5rSYdRyMYXnfzcCxC7yKPTbZXALsqys="
         "afnix:oqt801y+IwJ09XRtNDQYCKb7zuCw9DQXQk8fDWPkwxM="
+        "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
       ];
       cores = 0;
       # max-jobs = 2;
