@@ -1,6 +1,7 @@
 {
   imports = [
     ./agda.nix
+    ./astro.nix
     ./c.nix
     ./css.nix
     ./dafny.nix

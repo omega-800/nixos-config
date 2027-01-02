@@ -10,6 +10,7 @@
     # net.luakit.enable = true;
     user.nixvim.langSupport = [
       "agda"
+      "astro"
       "c"
       "hs"
       "java"
